@@ -244,7 +244,12 @@
     // 將資產編號帶入 Forms 的預填參數
     // Microsoft Forms 預填格式：在網址後加 &Field1=值
     // 因各表單 field key 不同，這裡先用 hash 傳遞，實際部署時請換成正確的預填參數
-    return base + "&r364e0f7f47de4f1d9218b6ed59c75e61=" + encodeURIComponent(assetId);
+    // 領用表單：資產編號欄位 ID = r1ead49d8b4b04e0c814ac0638a06c877
+    // 歸還表單：資產編號欄位 ID = r35abe1cef8df438ba747483bb25aefe8
+    const fieldId = base.includes('kWxYqtUxS0')
+      ? 'r35abe1cef8df438ba747483bb25aefe8'
+      : 'r1ead49d8b4b04e0c814ac0638a06c877';
+    return base + '&' + fieldId + '=' + encodeURIComponent(assetId);
   }
 
   window.addEventListener('DOMContentLoaded', () => {
