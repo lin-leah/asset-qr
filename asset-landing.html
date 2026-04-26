@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>台灣星崎｜設備管理</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f0f2f5;
+    --card: #ffffff;
+    --text: #1a1a2e;
+    --sub: #6b7280;
+    --accent: #0057a8;
+    --accent2: #00a86b;
+    --danger: #d94f3d;
+    --border: #e5e7eb;
+    --shadow: 0 4px 24px rgba(0,0,0,0.08);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans TC', sans-serif;
+    background: var(--bg);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+  }
+
+  .card {
+    background: var(--card);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    width: 100%;
+    max-width: 420px;
+    overflow: hidden;
+    animation: slideUp 0.4s ease;
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .header {
+    background: var(--accent);
+    padding: 28px 28px 24px;
+    color: white;
+  }
+
+  .header-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.7;
+    margin-bottom: 6px;
+  }
+
+  .company {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+
+  .body {
+    padding: 28px;
+  }
+
+  .asset-block {
+    background: #f8f9fb;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 28px;
+  }
+
+  .asset-label {
+    font-size: 11px;
+    color: var(--sub);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .asset-id {
+    font-family: 'DM Mono', monospace;
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--text);
+    letter-spacing: 1px;
+  }
+
+  .asset-name {
+    font-size: 13px;
+    color: var(--sub);
+    margin-top: 4px;
+  }
+
+  .prompt {
+    font-size: 14px;
+    color: var(--sub);
+    margin-bottom: 16px;
+    text-align: center;
+  }
+
+  .btn-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 22px;
+    border-radius: 14px;
+    border: none;
+    cursor: pointer;
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .btn:active {
+    transform: scale(0.97);
+  }
+
+  .btn-checkout {
+    background: var(--accent);
+    color: white;
+    box-shadow: 0 4px 16px rgba(0,87,168,0.25);
+  }
+
+  .btn-checkout:hover {
+    box-shadow: 0 6px 20px rgba(0,87,168,0.35);
+  }
+
+  .btn-return {
+    background: var(--accent2);
+    color: white;
+    box-shadow: 0 4px 16px rgba(0,168,107,0.25);
+  }
+
+  .btn-return:hover {
+    box-shadow: 0 6px 20px rgba(0,168,107,0.35);
+  }
+
+  .btn-text { display: flex; flex-direction: column; align-items: flex-start; }
+  .btn-title { font-size: 15px; font-weight: 700; }
+  .btn-sub { font-size: 12px; opacity: 0.82; margin-top: 2px; font-weight: 400; }
+  .btn-icon { font-size: 22px; }
+
+  .footer {
+    padding: 16px 28px 24px;
+    text-align: center;
+    font-size: 11px;
+    color: #bbb;
+    letter-spacing: 0.5px;
+  }
+
+  /* Error state */
+  .error-block {
+    background: #fff5f5;
+    border: 1px solid #fca5a5;
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 28px;
+    color: var(--danger);
+    font-size: 13px;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="header">
+    <div class="header-label">Taiwan Hoshizaki</div>
+    <div class="company">台灣星崎股份有限公司</div>
+  </div>
+
+  <div class="body">
+    <div class="asset-block" id="assetBlock">
+      <div class="asset-label">資產編號</div>
+      <div class="asset-id" id="assetId">—</div>
+      <div class="asset-name" id="assetName">正在讀取設備資訊…</div>
+    </div>
+
+    <p class="prompt">請選擇操作類型</p>
+
+    <div class="btn-group">
+      <a class="btn btn-checkout" id="checkoutBtn" href="#">
+        <div class="btn-text">
+          <span class="btn-title">領用設備</span>
+          <span class="btn-sub">填寫設備領用申請表</span>
+        </div>
+        <span class="btn-icon">📤</span>
+      </a>
+      <a class="btn btn-return" id="returnBtn" href="#">
+        <div class="btn-text">
+          <span class="btn-title">歸還設備</span>
+          <span class="btn-sub">填寫設備歸還申請表</span>
+        </div>
+        <span class="btn-icon">📥</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="footer">設備管理系統｜人資總務課</div>
+</div>
+
+<script>
+  // ── 設定區 ──────────────────────────────────────────────
+  const CHECKOUT_FORM = "https://forms.office.com/Pages/ResponsePage.aspx?id=H9VL0ZLP2ESjqHexQhCQQGezJSScKv1HiDg0Uo_aehNUN1I4S0JINE5HUU5URlUxNkhQTTUzNFI5OC4u";
+  const RETURN_FORM   = "https://forms.office.com/r/kWxYqtUxS0";
+
+  // 資產名稱對照表（之後可以擴充）
+  const ASSET_NAMES = {
+    "PC":   "個人電腦 / 筆記型電腦",
+    "MB":   "公務手機",
+    "TB":   "平板電腦",
+    "ACC":  "周邊設備",
+    "CARD": "門禁卡 / 停車證",
+  };
+  // ────────────────────────────────────────────────────────
+
+  function getParam(key) {
+    return new URLSearchParams(window.location.search).get(key);
+  }
+
+  function getAssetType(id) {
+    const prefix = id.split('-')[0];
+    return ASSET_NAMES[prefix] || "公司資產";
+  }
+
+  function buildFormUrl(base, assetId) {
+    // 將資產編號帶入 Forms 的預填參數
+    // Microsoft Forms 預填格式：在網址後加 &Field1=值
+    // 因各表單 field key 不同，這裡先用 hash 傳遞，實際部署時請換成正確的預填參數
+    return base + "&r364e0f7f47de4f1d9218b6ed59c75e61=" + encodeURIComponent(assetId);
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    const assetId = getParam('id') || getParam('asset');
+
+    if (!assetId) {
+      document.getElementById('assetId').textContent = '未偵測到資產編號';
+      document.getElementById('assetName').textContent = '請確認 QR Code 是否正確';
+      document.getElementById('checkoutBtn').style.opacity = '0.4';
+      document.getElementById('checkoutBtn').style.pointerEvents = 'none';
+      document.getElementById('returnBtn').style.opacity = '0.4';
+      document.getElementById('returnBtn').style.pointerEvents = 'none';
+      return;
+    }
+
+    document.getElementById('assetId').textContent = assetId;
+    document.getElementById('assetName').textContent = getAssetType(assetId);
+    document.getElementById('checkoutBtn').href = buildFormUrl(CHECKOUT_FORM, assetId);
+    document.getElementById('returnBtn').href  = buildFormUrl(RETURN_FORM,   assetId);
+  });
+</script>
+</body>
+</html>
