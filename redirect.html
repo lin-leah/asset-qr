@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>台灣星崎 設備領用／歸還</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  background: #f5f5f3; min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px;
+}
+.card {
+  background: #fff; border-radius: 16px;
+  padding: 32px 28px; max-width: 420px; width: 100%;
+  box-shadow: 0 4px 24px rgba(0,0,0,.08);
+  text-align: center;
+}
+.logo { font-size: 13px; color: #888; margin-bottom: 20px; letter-spacing: .04em; }
+h1 { font-size: 20px; font-weight: 600; color: #1a1a1a; margin-bottom: 6px; }
+.asset-id {
+  display: inline-block; background: #e8f2fb; color: #1f4e79;
+  font-size: 15px; font-weight: 500; padding: 6px 16px;
+  border-radius: 20px; margin: 12px 0 6px;
+}
+.asset-name { font-size: 14px; color: #555; margin-bottom: 28px; }
+.btn {
+  display: block; width: 100%; padding: 16px;
+  border-radius: 12px; border: none; cursor: pointer;
+  font-size: 16px; font-weight: 500; text-decoration: none;
+  margin-bottom: 12px; transition: opacity .15s;
+}
+.btn:hover { opacity: .88; }
+.btn-checkout { background: #1f4e79; color: #fff; }
+.btn-return   { background: #375623; color: #fff; }
+.btn-delegate { background: #b8680a; color: #fff; }
+.divider { font-size: 12px; color: #aaa; margin: 8px 0 16px; }
+.error { color: #a32d2d; font-size: 14px; margin-top: 16px; }
+.loading { color: #888; font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="logo">台灣星崎股份有限公司 HTW</div>
+  <h1>設備領用／歸還</h1>
+  <div id="content">
+    <div class="loading">讀取設備資訊中...</div>
+  </div>
+</div>
+
+<script>
+const FORM_URL = 'https://forms.cloud.microsoft/r/kWxYqtUxS0';
+
+function getParams() {
+  const p = new URLSearchParams(window.location.search);
+  return {
+    id:   p.get('id')   || p.get('asset_id') || '',
+    name: p.get('name') || p.get('asset_name') || '',
+  };
+}
+
+function buildFormUrl(action, id, name) {
+  // Microsoft Forms prefill format
+  const base = FORM_URL;
+  const params = new URLSearchParams();
+  // We pass asset info as URL params; Forms will show them in the first fields
+  // Since Forms doesn't support prefill natively, we show the info prominently
+  // so the user can copy/confirm before submitting
+  return base;
+}
+
+function render() {
+  const { id, name } = getParams();
+  const content = document.getElementById('content');
+
+  if (!id) {
+    content.innerHTML = `
+      <div class="error">
+        ⚠️ 無法讀取資產編號<br>
+        <small>請確認 QR Code 是否正確</small>
+      </div>`;
+    return;
+  }
+
+  content.innerHTML = `
+    <div class="asset-id">${id}</div>
+    <div class="asset-name">${name || '設備資訊'}</div>
+    <p style="font-size:13px;color:#888;margin-bottom:20px;">
+      請選擇操作類型，系統將自動帶入資產編號
+    </p>
+    <a class="btn btn-checkout" href="${FORM_URL}?asset_id=${encodeURIComponent(id)}&asset_name=${encodeURIComponent(name)}&action=領用" target="_blank">
+      📦 領　用
+    </a>
+    <a class="btn btn-return" href="${FORM_URL}?asset_id=${encodeURIComponent(id)}&asset_name=${encodeURIComponent(name)}&action=歸還" target="_blank">
+      🔄 歸　還
+    </a>
+    <a class="btn btn-delegate" href="${FORM_URL}?asset_id=${encodeURIComponent(id)}&asset_name=${encodeURIComponent(name)}&action=代領" target="_blank">
+      🤝 代　領
+    </a>
+    <div style="font-size:11px;color:#aaa;margin-top:16px;">
+      點選後請在表單中確認資產編號：<strong>${id}</strong>
+    </div>`;
+}
+
+render();
+</script>
+</body>
+</html>
